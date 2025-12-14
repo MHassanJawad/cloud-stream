@@ -1,0 +1,44 @@
+{
+  "name": "404clipsnotfound-platform",
+  "version": "1.0.0",
+  "description": "Full-stack microservices platform for viral short video sharing with authentication and frontend UI",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "npm run start:services",
+    "start:services": "concurrently \"npm run start:auth\" \"npm run start:frontend\"",
+    "start:auth": "cd auth-service && npm install && npm start",
+    "start:frontend": "cd frontend-service && npm install && npm start",
+    "start:docker": "docker-compose up -d",
+    "stop:docker": "docker-compose down",
+    "logs:docker": "docker-compose logs -f",
+    "build:docker": "docker-compose build",
+    "install:all": "npm install && cd auth-service && npm install && cd ../frontend-service && npm install",
+    "dev": "npm run install:all && npm run start:services",
+    "test": "echo \"No tests configured yet\"",
+    "lint": "echo \"Linting all services...\"",
+    "setup": "npm run install:all && cp .env.example .env && echo '✅ Setup complete! Configure .env and run: npm start'",
+    "clean": "rm -rf auth-service/node_modules frontend-service/node_modules node_modules"
+  },
+  "keywords": [
+    "404clipsnotfound",
+    "microservices",
+    "video-sharing",
+    "authentication",
+    "express",
+    "docker"
+  ],
+  "author": "Person 1, Person 4",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.1"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MHassanJawad/cloud-stream"
+  }
+}

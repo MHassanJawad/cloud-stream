@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  # Person 1 - User Authentication Service
+  auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
+    container_name: auth-service-container
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DB_HOST=${DB_HOST:-localhost}
+      - DB_USER=${DB_USER:-root}
+      - DB_PASSWORD=${DB_PASSWORD:-}
+      - DB_NAME=${DB_NAME:-cloud_stream_db}
+    depends_on:
+      - mysql
+    volumes:
+      - ./auth-service:/app
+      - /app/node_modules
+    networks:
+      - 404clips-network
+    restart: unless-stopped
+
+  # Person 4 - Frontend Service
+  frontend-service:
+    build:
+      context: ./frontend-service
+      dockerfile: Dockerfile
+    container_name: frontend-service-container
+    ports:
+      - "3003:3003"
+    environment:
+      - NODE_ENV=production
+      - PORT=3003
+      - AUTH_SERVICE_URL=http://auth-service:3001
+      - STORAGE_SERVICE_URL=http://storage-service:3002
+    depends_on:
+      - auth-service
+    volumes:
+      - ./frontend-service:/app
+      - /app/node_modules
+    networks:
+      - 404clips-network
+    restart: unless-stopped
+
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-container
+    environment:
+      - MYSQL_ROOT_PASSWORD=${DB_PASSWORD:-password}
+      - MYSQL_DATABASE=${DB_NAME:-cloud_stream_db}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - 404clips-network
+    restart: unless-stopped
+
+networks:
+  404clips-network:
+    driver: bridge
+
+volumes:
+  mysql-data:

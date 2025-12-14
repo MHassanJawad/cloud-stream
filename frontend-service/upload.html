@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Upload Video - 404ClipsNotFound</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="favicon.svg" alt="404ClipsNotFound" class="nav-logo-img">
+        <span class="logo-text">404ClipsNotFound</span>
+      </div>
+      <div class="nav-menu">
+        <a href="index.html" class="nav-item">Home</a>
+        <a href="dashboard.html" class="nav-item">Dashboard</a>
+        <a href="#" onclick="logout()" class="nav-item">Logout</a>
+        <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="alertMessage" class="alert"></div>
+
+  <div class="form-container">
+    <h2>Upload Your Video</h2>
+    
+    <div class="form-group">
+      <label for="videoTitle">Video Title (Optional)</label>
+      <input type="text" id="videoTitle" placeholder="Give your video a title">
+    </div>
+
+    <div class="form-group">
+      <label for="videoFile">Select Video File</label>
+      <input type="file" id="videoFile" accept="video/*">
+      <small style="color: #666; display: block; margin-top: 5px;">
+        Supported formats: MP4, WebM, MOV (Max 50MB)
+      </small>
+    </div>
+
+    <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="uploadVideo()">
+      Upload Video
+    </button>
+
+    <p id="status" style="text-align: center; margin-top: 15px; color: #666;"></p>
+  </div>
+
+  <script src="darkmode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

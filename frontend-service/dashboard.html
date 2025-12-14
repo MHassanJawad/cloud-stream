@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Dashboard - 404ClipsNotFound</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="favicon.svg" alt="404ClipsNotFound" class="nav-logo-img">
+        <span class="logo-text">404ClipsNotFound</span>
+      </div>
+      <div class="nav-menu">
+        <a href="index.html" class="nav-item">Home</a>
+        <a href="dashboard.html" class="nav-item active">Dashboard</a>
+        <a href="upload.html" class="nav-item">Upload</a>
+        <a href="videos.html" class="nav-item">My Videos</a>
+        <a href="#" onclick="logout()" class="nav-item">Logout</a>
+        <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="alertMessage" class="alert"></div>
+
+  <div class="dashboard">
+    <div class="dashboard-header">
+      <h2>Welcome to Your Dashboard</h2>
+      <p style="color: #666; margin-top: 10px;">
+        <span id="userEmail" style="font-weight: bold;"></span> - Manage your videos and storage
+      </p>
+    </div>
+
+    <h3 style="margin-top: 30px; margin-bottom: 20px;">Storage & Usage Information</h3>
+
+    <div class="storage-info">
+      <div class="storage-card" id="storageCard">
+        <h4>📦 Storage Quota</h4>
+        <div class="storage-bar">
+          <div class="storage-bar-fill" style="width: 60%;"></div>
+        </div>
+        <div class="storage-percentage">30MB / 50MB (60%)</div>
+        <p style="margin-top: 10px; font-size: 0.85rem; color: #666;">
+          ⚠️ Alert at 80% usage
+        </p>
+      </div>
+
+      <div class="storage-card" id="usageCard">
+        <h4>⚡ Daily Bandwidth</h4>
+        <div class="storage-bar">
+          <div class="storage-bar-fill" style="width: 40%;"></div>
+        </div>
+        <div class="storage-percentage">40MB / 100MB (40%)</div>
+        <p style="margin-top: 10px; font-size: 0.85rem; color: #666;">
+          Resets daily at midnight
+        </p>
+      </div>
+
+      <div class="storage-card">
+        <h4>📊 Quick Stats</h4>
+        <p style="margin: 10px 0;">
+          <strong>Total Videos:</strong> 3<br>
+          <strong>Last Upload:</strong> 2 days ago<br>
+          <strong>Account Status:</strong> <span style="color: #27ae60;">✅ Active</span>
+        </p>
+      </div>
+    </div>
+
+    <div style="background: white; padding: 30px; border-radius: 10px; margin-top: 30px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);">
+      <h3 style="margin-bottom: 20px;">Quick Actions</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+        <a href="upload.html" class="btn btn-primary" style="text-align: center;">
+          📤 Upload New Video
+        </a>
+        <a href="videos.html" class="btn btn-secondary" style="text-align: center;">
+          📹 View All Videos
+        </a>
+        <button class="btn btn-success" style="text-align: center;" onclick="alert('Account settings coming soon')">
+          ⚙️ Account Settings
+        </button>
+        <button class="btn btn-secondary" style="text-align: center;" onclick="alert('Help & Support coming soon')">
+          ❓ Get Help
+        </button>
+      </div>
+    </div>
+
+    <div style="background: #e7f3ff; padding: 20px; border-radius: 8px; margin-top: 30px; border-left: 4px solid #2196F3;">
+      <h4 style="margin-bottom: 10px;">💡 Tips for ShortVid</h4>
+      <ul style="margin-left: 20px; color: #0c5460;">
+        <li>Each account has 50MB of storage space</li>
+        <li>Daily bandwidth limit is 100MB - uploads reset at midnight</li>
+        <li>You'll receive alerts when reaching 80% storage or 100% bandwidth</li>
+        <li>Videos are securely stored in Google Cloud Storage</li>
+        <li>All your data is protected with enterprise-grade security</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 ShortVid. Built with microservices on GCP.</p>
+  </footer>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const userEmail = localStorage.getItem('user_email') || 'User';
+      document.getElementById('userEmail').textContent = userEmail;
+      loadStorageInfo();
+      loadUsageInfo();
+    });
+  </script>
+  <script src="darkmode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

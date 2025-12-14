@@ -1,0 +1,38 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="95" fill="url(#grad1)" stroke="url(#grad2)" stroke-width="2"/>
+  
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f093fb;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f093fb;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Film reel with cute face -->
+  <circle cx="100" cy="100" r="60" fill="white" opacity="0.95"/>
+  
+  <!-- Play button shape (triangle) -->
+  <path d="M 85 75 L 85 125 L 130 100 Z" fill="#667eea"/>
+  
+  <!-- Cute eyes -->
+  <circle cx="70" cy="85" r="4" fill="#f093fb"/>
+  <circle cx="130" cy="85" r="4" fill="#f093fb"/>
+  
+  <!-- Cute smile -->
+  <path d="M 85 115 Q 100 125 115 115" stroke="#667eea" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  
+  <!-- Film strip holes -->
+  <circle cx="100" cy="50" r="5" fill="#667eea" opacity="0.6"/>
+  <circle cx="100" cy="150" r="5" fill="#667eea" opacity="0.6"/>
+  <circle cx="50" cy="100" r="5" fill="#667eea" opacity="0.6"/>
+  <circle cx="150" cy="100" r="5" fill="#667eea" opacity="0.6"/>
+  
+  <!-- Shimmer effect -->
+  <circle cx="75" cy="75" r="15" fill="white" opacity="0.3"/>
+</svg>
