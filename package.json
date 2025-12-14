@@ -1,0 +1,16 @@
+{
+  "name": "404ClipsNotFound",
+  "version": "1.0.0",
+  "description": "404ClipsNotFound - Viral short video streaming platform frontend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["404ClipsNotFound", "viral", "short-videos", "streaming", "microservice"],
+  "author": "Person 2",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

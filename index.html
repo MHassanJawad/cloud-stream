@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>404ClipsNotFound - Viral Short Videos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="favicon.svg" alt="404ClipsNotFound" class="nav-logo-img">
+        <span class="logo-text">404ClipsNotFound</span>
+      </div>
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-item active">Home</a>
+        <a href="#" onclick="isLoggedIn() ? location.href='dashboard.html' : location.href='login.html'" class="nav-item">Dashboard</a>
+        <a href="#" onclick="logout()" class="nav-item" id="logoutBtn" style="display:none;">Logout</a>
+        <a href="login.html" class="nav-item" id="loginBtn">Login</a>
+        <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Welcome to 404ClipsNotFound</h1>
+      <p>Upload, manage, and stream your hottest short videos with ease</p>
+      <div class="cta-buttons">
+        <a href="register.html" class="btn btn-primary" id="ctaRegister">Get Started</a>
+        <a href="login.html" class="btn btn-secondary" id="ctaLogin">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="features">
+    <h2>Why 404ClipsNotFound?</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⬆</div>
+        <h3>Easy Upload</h3>
+        <p>Upload videos with just one click</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Storage Tracking</h3>
+        <p>Monitor your 50MB storage quota in real-time</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Fast Streaming</h3>
+        <p>Stream videos instantly from cloud storage</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <h3>Secure</h3>
+        <p>Your videos are safely stored in Google Cloud</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 404ClipsNotFound. Built with microservices on GCP.</p>
+  </footer>
+
+  <script src="darkmode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
